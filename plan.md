@@ -6,7 +6,7 @@
 
 A small, private family web app for tracking children's deposits, balances, encouraging notes, achievements, and withdrawal requests.
 
-- **Users:** Two parents with separate accounts, managing profiles for Athena and Felix.
+- **Users:** Two parents with separate accounts, managing a profile for each child.
 - **Frontend hosting:** GitHub Pages
 - **Backend and database:** Supabase
 - **MVP principle:** Keep the financial record simple and auditable. Not every positive moment needs to earn money.
@@ -44,7 +44,7 @@ The website URL may be publicly reachable, but family data must remain protected
 ┌──────────────────────────────────────────┐
 │ FAMILY BANK                     Parent   │
 ├──────────────────────────────────────────┤
-│ ATHENA'S BALANCE       FELIX'S BALANCE   │
+│ CHILD A BALANCE        CHILD B BALANCE   │
 │      $24.50                 $18.00       │
 ├──────────────────────────────────────────┤
 │ [+ Record a moment]                      │
@@ -58,7 +58,7 @@ The website URL may be publicly reachable, but family data must remain protected
 │ "A little reading every day adds up."    │
 ├──────────────────────────────────────────┤
 │ WITHDRAWAL REQUESTS                      │
-│ Save toward a toy — Athena — $8.00       │
+│ Save toward a toy — Child A — $8.00      │
 │ [Review requests]     [Full history]     │
 └──────────────────────────────────────────┘
 ```
@@ -180,7 +180,7 @@ The approval and transaction creation should be handled atomically in the databa
 ### Include first
 
 - Parent sign-in
-- Athena and Felix profiles
+- Profiles for each child
 - Record deposits with a note and optional tag
 - Transaction history
 - Automatically calculated balances
