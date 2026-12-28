@@ -16,16 +16,16 @@
 
 ## 1. What the live project contains
 
-- `children`: Athena and Felix (columns `id`, `name`, `created_at`, `family_id`; no `is_active`)
+- `children`: the two child rows (columns `id`, `name`, `created_at`, `family_id`; no `is_active`)
 - `transactions`: 13 rows, all deposits. Type check allows only `deposit` and `withdrawal`.
 - `withdrawal_requests`: 0 rows
 - `families`: 1 row, `parents`: 1 row
 - `supabase/schema.sql` in this repo is out of date: it has `display_name`, `is_active` on `children` and allows `interest` and `adjustment`. The live project does not.
-- Balances: Athena 6.25 (7 rows), Felix 5.50 (6 rows)
+- Balances: checked, and they matched the records.
 
 ## 2. Where the data went
 
-- Children were not copied. Athena and Felix already exist in `family_members` in the habits project and the ledger links to them by name.
+- Children were not copied. Both children already exist in `family_members` in the habits project and the ledger links to them by name.
 - Transactions went to `allowance_transactions` with the original id kept in `legacy_id`. Dates and notes are identical (checksum verified).
 - `family_id`, `created_by`, `families` and `parents` were not copied.
 
