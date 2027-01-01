@@ -189,12 +189,7 @@ async function loadData() {
     const name = currentChild.name;
     $('child-balance').innerText = '…';
     $('transaction-list').innerHTML = '';
-    $('request-card').style.display = 'none';
-    const [tx, rq] = await Promise.all([
-        fetchAllTransactions(name),
-        _supabase.from('allowance_withdrawal_requests').select('*').eq('member_name', name)
-            .order('created_at', { ascending: false }),
-    ]);
+    const tx = await fetchAllTransactions(name);
     if (seq !== viewSeq) return;
     if (tx.error) {
         $('child-balance').innerText = '—';
@@ -209,13 +204,6 @@ async function loadData() {
             ${t.achievement_tag ? ' · ' + esc(t.achievement_tag) : ''}
             <div class="sub">${new Date(t.occurred_at).toLocaleDateString()} ${esc(t.note)}</div>
         </div>`).join('') || '<div>No transactions yet.</div>';
-    }
-    if (rq.error) showError('Withdrawal requests: ' + rq.error.message);
-    else if (rq.data.length) {
-        $('request-card').style.display = 'block';
-        $('request-list').innerHTML = rq.data.map((r) => `
-        <div class="transaction">${money(Number(r.requested_amount))} · ${esc(r.status)}
-            <div class="sub">${esc(r.purpose)}</div></div>`).join('');
     }
 }
 

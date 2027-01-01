@@ -56,7 +56,6 @@ const fakeSrc = fs.readFileSync(path.join(__dirname, 'fake-supabase.js'), 'utf8'
     }
     await page.click('#ledger-back');
     await waitText('#child-balance', '$150.00');
-    assert.strictEqual(await page.isVisible('#request-card'), false, 'empty requests card hidden');
     const inserts = () => page.evaluate(() => supabase.log.inserts.length);
 
     // refused amounts never reach the database
@@ -132,13 +131,6 @@ const fakeSrc = fs.readFileSync(path.join(__dirname, 'fake-supabase.js'), 'utf8'
     await page.fill('#rate-input', '4.5');
     await page.click('#rate-save');
     await waitText('#rate-line', '4.5%');
-
-    // the requests card appears when there is something in it, as text
-    await page.evaluate(() => supabase.db.allowance_withdrawal_requests.push(
-        { member_name: 'Sample A', requested_amount: 2, status: 'pending', purpose: '<b>kite</b>', created_at: '2026-01-01' }));
-    await page.click('#back-btn');
-    await page.click('.child-btn >> nth=0');
-    await waitText('#request-list', '<b>kite</b>');
 
     assert.deepStrictEqual(errors, []);
     await browser.close();
